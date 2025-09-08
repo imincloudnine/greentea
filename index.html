@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Greentea</title>
+  <link href="./dist/output.css" rel="stylesheet">
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+</head>
+
+<body class="bg-white text-black font-mono h-screen flex flex-col md:flex-row transition-colors duration-500 dark:bg-black dark:text-white">
+
+  <aside class="w-full md:w-1/4 p-4 flex flex-col space-y-4 border-r md:border-r border-gray-200 dark:border-gray-700 md:h-full justify-center flex-shrink-0 items-end">
+    <button class="nav-btn text-right text-gray-700 hover:text-green-400 dark:text-gray-300" data-target="me">me</button>
+    <button class="nav-btn text-right text-gray-700 hover:text-green-400 dark:text-gray-300" data-target="designer">as a ui/ux designer</button>
+    <button class="nav-btn text-right text-gray-700 hover:text-green-400 dark:text-gray-300" data-target="engineer">as a software engineer</button>
+    <button class="nav-btn text-right text-gray-700 hover:text-green-400 dark:text-gray-300" data-target="researcher">as a researcher</button>
+    <button class="nav-btn text-right text-gray-700 hover:text-green-400 dark:text-gray-300" data-target="student">as a student</button>
+  </aside>
+
+  <main id="content" class="w-full md:w-4/4 p-6 flex-grow break-all overflow-y-auto">
+    <p class="text-gray-400">Select a section from the left.</p>
+  </main>
+
+  <aside class="w-full md:w-1/4 p-6 border-l border-gray-200 dark:border-gray-700 flex flex-col justify-between items-end text-right flex-shrink-0 relative">
+    <div class="sm:absolute sm:bottom-0 sm:right-0 sm:p-4 sm:transform sm:rotate-90 md:rotate-0 sm:origin-bottom-right md:relative md:w-full md:text-right">
+      <h1 class="text-2xl font-bold">Kai Asussy</h1>
+      <p class="text-gray-400">Developer / Designer</p>
+    </div>
+    <div class="flex items-center space-x-4">
+      <div class="flex flex-col space-y-4">
+        <a href="https://github.com/" target="_blank" class="text-gray-700 hover:text-green-400 dark:text-gray-300">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" class="text-gray-700 hover:text-green-400 dark:text-gray-300">LinkedIn</a>
+        <a href="mailto:you@example.com" class="text-gray-700 hover:text-green-400 dark:text-gray-300">Email</a>
+      </div>
+      <button id="theme-toggle" class="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">
+        🌙
+      </button>
+    </div>
+  </aside>
+
+  <script src="./src/script.js"></script>
+</body>
+
+</html>
